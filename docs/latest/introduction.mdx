@@ -29,13 +29,13 @@ Integrating the `dokumetry` SDK into LLM applications is straightforward with SD
 ```python python
 import dokumetry
 
-dokumetry.init(llm=openai, doku_url="YOUR_DOKU_URL", api_key="YOUR_DOKU_TOKEN")
+dokumetry.init(llm=openai, doku_url="YOUR_DOKU_INGESTER_URL", api_key="YOUR_DOKU_TOKEN")
 ```
 
 ```javascript NodeJS
 import DokuMetry from 'dokumetry';
 
-DokuMetry.init({llm: openai, dokuUrl: "YOUR_DOKU_URL", apiKey: "YOUR_DOKU_TOKEN"})
+DokuMetry.init({llm: openai, dokuUrl: "YOUR_DOKU_INGESTER_URL", apiKey: "YOUR_DOKU_TOKEN"})
 ```
 </CodeGroup>
 
@@ -53,7 +53,8 @@ With your LLM monitoring data processed and securely stored, you can now leverag
     <img src="https://github.com/dokulabs/.github/blob/main/profile/assets/doku-client-3.jpg?raw=true" />
 </Frame>
 
-For those with a preferred observability platform, you can also integrate and visualize this data elsewhere with ease. This flexibility ensures optimal monitoring workflow integration, regardless of your platform choice. For more details on how to set up these connections, check out the [Connections](https://example.com/latest/connections/intro) guide.
+For those with a preferred observability platform, you can also integrate and visualize this data elsewhere with ease. This flexibility ensures optimal monitoring workflow integration, regardless of your platform choice. For more details on how to set up these connections, check out the [Connections](/latest/connections/intro) guide.
+
 ## Getting Started
 Select from the following guides to learn more about how to use Doku:
 
