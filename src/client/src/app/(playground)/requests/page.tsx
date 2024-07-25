@@ -1,9 +1,9 @@
 "use client";
 import { useCallback, useEffect } from "react";
-import RequestFilter from "./request-filter";
-import { RequestProvider } from "./request-context";
+import RequestFilter from "@/components/(playground)/request/request-filter";
+import { RequestProvider } from "@/components/(playground)/request/request-context";
 import useFetchWrapper from "@/utils/hooks/useFetchWrapper";
-import RequestDetails from "./request-details";
+import RequestDetails from "@/components/(playground)/request/request-details";
 import { toast } from "sonner";
 import { getFilterDetails } from "@/selectors/filter";
 import { useRootStore } from "@/store";
@@ -38,7 +38,7 @@ export default function RequestPage() {
 
 	return (
 		<RequestProvider>
-			<RequestFilter total={(data as any)?.total} />
+			<RequestFilter total={(data as any)?.total} supportDynamicFilters />
 			<List
 				data={(data as any)?.records || []}
 				isFetched={isFetched || pingStatus !== "pending"}
