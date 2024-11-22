@@ -4,7 +4,6 @@ Module for monitoring multion calls.
 """
 
 import logging
-import json
 from opentelemetry.trace import SpanKind, Status, StatusCode
 from opentelemetry.sdk.resources import TELEMETRY_SDK_NAME
 from openlit.__helpers import (
@@ -14,18 +13,6 @@ from openlit.semcov import SemanticConvetion
 
 # Initialize logger for logging potential issues and operations
 logger = logging.getLogger(__name__)
-
-def _parse_tools(tools):
-    result = []
-    for tool in tools:
-        res = {}
-        if hasattr(tool, "name") and tool.name is not None:
-            res["name"] = tool.name
-        if hasattr(tool, "description") and tool.description is not None:
-            res["description"] = tool.description
-        if res:
-            result.append(res)
-    return json.dumps(result)
 
 def multion_wrap(gen_ai_endpoint, version, environment, application_name,
                      tracer, pricing_info, trace_content, metrics, disable_metrics):
@@ -128,40 +115,6 @@ def multion_wrap(gen_ai_endpoint, version, environment, application_name,
                                 SemanticConvetion.GEN_AI_CONTENT_COMPLETION: response.message,
                             },
                         )
-
-                # span.set_attribute(SemanticConvetion.GEN_AI_AGENT_TASK_ID,
-                #                     task.get('id', ''))
-                # span.set_attribute(SemanticConvetion.GEN_AI_AGENT_TASK,
-                #                     task.get('description', ''))
-                # span.set_attribute(SemanticConvetion.GEN_AI_AGENT_EXPECTED_OUTPUT,
-                #                     task.get('expected_output', ''))
-                # span.set_attribute(SemanticConvetion.GEN_AI_AGENT_ACTUAL_OUTPUT,
-                #                     task.get('output', ''))
-                # span.set_attribute(SemanticConvetion.GEN_AI_AGENT_HUMAN_INPUT,
-                #                     task.get('human_input', ''))
-                # span.set_attribute(SemanticConvetion.GEN_AI_AGENT_TASK_ASSOCIATION,
-                #                     str(task.get('processed_by_agents', '')))
-
-                # span.set_attribute(SemanticConvetion.GEN_AI_AGENT_ID,
-                #                     agent.get('id', ''))
-                # span.set_attribute(SemanticConvetion.GEN_AI_AGENT_ROLE,
-                #                     agent.get('role', ''))
-                # span.set_attribute(SemanticConvetion.GEN_AI_AGENT_GOAL,
-                #                     agent.get('goal', ''))
-                # span.set_attribute(SemanticConvetion.GEN_AI_AGENT_CONTEXT,
-                #                     agent.get('backstory', ''))
-                # span.set_attribute(SemanticConvetion.GEN_AI_AGENT_ENABLE_CACHE,
-                #                     agent.get('cache', ''))
-                # span.set_attribute(SemanticConvetion.GEN_AI_AGENT_ALLOW_DELEGATION,
-                #                     agent.get('allow_delegation', ''))
-                # span.set_attribute(SemanticConvetion.GEN_AI_AGENT_ALLOW_CODE_EXECUTION,
-                #                     agent.get('allow_code_execution', ''))
-                # span.set_attribute(SemanticConvetion.GEN_AI_AGENT_MAX_RETRY_LIMIT,
-                #                     agent.get('max_retry_limit', ''))
-                # span.set_attribute(SemanticConvetion.GEN_AI_AGENT_TOOLS,
-                #                     str(agent.get('tools', '')))
-                # span.set_attribute(SemanticConvetion.GEN_AI_AGENT_TOOL_RESULTS,
-                #                     str(agent.get('tools_results', '')))
 
                 span.set_status(Status(StatusCode.OK))
 
