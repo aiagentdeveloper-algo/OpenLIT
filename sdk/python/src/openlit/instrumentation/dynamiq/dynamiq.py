@@ -64,6 +64,8 @@ def dynamiq_wrap(gen_ai_endpoint, version, environment, application_name,
                                     gen_ai_endpoint)
                 span.set_attribute(SemanticConvetion.GEN_AI_APPLICATION_NAME,
                                     application_name)
+                span.set_attribute(SemanticConvetion.GEN_AI_ENVIRONMENT,
+                                    environment)
 
                 if gen_ai_endpoint == "dynamiq.agent_run":
                     span.set_attribute(SemanticConvetion.GEN_AI_AGENT_ID,
