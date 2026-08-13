@@ -11,8 +11,7 @@ async function GETHandler(request: Request, context: any) {
 	}
 
 	const traceId = new URL(request.url).searchParams.get("traceId") || undefined;
-	const environment = request.headers.get("x-openlit-environment") || undefined;
-	const res: any = await getTraceHierarchy(id, { traceId, environment });
+	const res: any = await getTraceHierarchy(id, { traceId });
 	return Response.json(res);
 }
 
